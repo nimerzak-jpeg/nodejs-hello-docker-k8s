@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-hello
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nodejs-hello
+  template:
+    metadata:
+      labels:
+        app: nodejs-hello
+    spec:
+      containers:
+      - name: nodejs-hello
+        image: <your-dockerhub-username>/nodejs-hello-docker-k8s:latest
+        ports:
+        - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodejs-hello-service
+spec:
+  type: NodePort
+  selector:
+    app: nodejs-hello
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+      nodePort: 30001
